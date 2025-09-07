@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atoori Perfume Store</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- supabase-js -->
+  <script src="https://unpkg.com/@supabase/supabase-js"></script>
+  <!-- store script -->
+  <script src="script.js" defer></script>
+</head>
+<body class="theme-dark">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-area">
+        <img src="https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/logo.jpg" 
+             alt="Atoori Logo" class="main-logo">
+        <div class="brand-wrap">
+          <span class="brand-name">Atoori</span>
+          <span class="brand-ar">عطوري</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <input type="search" id="search" placeholder="Search for perfume..." aria-label="Search">
+        <div class="filters">
+          <button data-filter="all" class="filter-btn active">All</button>
+          <button data-filter="floral" class="filter-btn">Floral</button>
+          <button data-filter="woody" class="filter-btn">Woody</button>
+          <button data-filter="fresh" class="filter-btn">Fresh</button>
+        </div>
+        <button id="cart-toggle" class="cart-btn" aria-label="Cart">
+          <span class="cart-icon">🛍️</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="products-area">
+      <!-- Products render here dynamically -->
+      <div class="products-grid" id="products-list"></div>
+    </section>
+
+    <!-- Floating Cart -->
+    <aside class="floating-cart" id="floating-cart" aria-hidden="true">
+      <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button id="close-cart" aria-label="Close">✖</button>
+      </div>
+      <ul id="cart-items" class="cart-items"></ul>
+      <div class="cart-footer">
+        <div class="total">Total: <span id="cart-total">$0.00</span></div>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> All rights reserved.</p>
+      <small>Perfume Store</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
