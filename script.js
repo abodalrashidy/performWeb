@@ -1,15 +1,14 @@
-// script.js — إدارة المتجر + Supabase
+// script.js — Store logic + Supabase (EN + no filter buttons, search filters category too)
 
-// 1. إعداد الاتصال مع Supabase
-const SUPABASE_URL = "https://hizswutmgjjjjapzujex.supabase.co"; // ← غيرها برابط مشروعك
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhpenN3dXRtZ2pqamphcHp1amV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTcwMjEzMTMsImV4cCI6MjA3MjU5NzMxM30.nH_1-yGfnW8Cje_4qwhLibEo5N67whHeZRgiTgc0CL8"; // ← غيرها بالـ anon key
+// 1. Supabase client
+const SUPABASE_URL = "https://hizswutmgjjjjapzujex.supabase.co"; // ← replace with your project URL
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhpenN3dXRtZ2pqamphcHp1amV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTcwMjEzMTMsImV4cCI6MjA3MjU5NzMxM30.nH_1-yGfnW8Cje_4qwhLibEo5N67whHeZRgiTgc0CL8"; // ← replace with your anon key
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// 2. المتغيرات العامة
+// 2. State
 let cart = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-  const filterBtns = document.querySelectorAll(".filter-btn");
   const searchInput = document.getElementById("search");
   const cartToggle = document.getElementById("cart-toggle");
   const closeCartBtn = document.getElementById("close-cart");
@@ -18,14 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const cartCount = document.getElementById("cart-count");
   const cartTotal = document.getElementById("cart-total");
 
-  // 3. تحميل المنتجات من Supabase
+  // 3. Load products from Supabase
   async function loadProducts() {
     const { data, error } = await supabase
-      .from("products") // ← غيّر اسم الجدول حسب الموجود عندك
+      .from("products")
       .select("*");
 
     if (error) {
-      console.error("خطأ بجلب البيانات:", error);
+      console.error("Failed to fetch products:", error);
       return;
     }
 
@@ -33,59 +32,41 @@ document.addEventListener("DOMContentLoaded", () => {
     container.innerHTML = "";
 
     data.forEach(prod => {
+      const price = Number(prod.price);
       const div = document.createElement("div");
       div.className = "product";
       div.dataset.id = prod.id;
-      div.dataset.name = prod.name;
-      div.dataset.price = prod.price;
-      div.dataset.category = prod.category;
+      div.dataset.name = prod.name || "";
+      div.dataset.price = isNaN(price) ? 0 : price;
+      div.dataset.category = (prod.category || "").toLowerCase();
 
       div.innerHTML = `
-        <img src="${prod.image_url}" alt="${prod.name}">
-        <h3>${prod.name}</h3>
-        <p class="product-desc">${prod.description || ""}</p>
-        <p class="product-price">$${prod.price.toFixed(2)}</p>
-        <button class="add-to-cart" data-id="${prod.id}">إضافة للسلة</button>
+        <img src="${prod.image_url}" alt="${prod.name || "Perfume"}">
+        <h3>${prod.name || "Unnamed Perfume"}</h3>
+        <p class="product-desc">${prod.description ? prod.description : ""}</p>
+        <p class="product-price">$${(isNaN(price) ? 0 : price).toFixed(2)}</p>
+        <button class="add-to-cart" data-id="${prod.id}">Add to Cart</button>
       `;
       container.appendChild(div);
     });
 
-    // بعد ما نعرض المنتجات، نعيد ربط أزرار السلة
+    // Bind cart buttons
     initCartButtons();
   }
 
-  // 4. فلترة المنتجات
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const category = btn.dataset.filter;
-
-      document.querySelectorAll(".product").forEach(prod => {
-        if (category === "all" || prod.dataset.category === category) {
-          prod.style.display = "block";
-        } else {
-          prod.style.display = "none";
-        }
-      });
-    });
-  });
-
-  // 5. البحث عن المنتجات
+  // 4. Search (filters by name, description, and category)
   searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase();
+    const query = searchInput.value.toLowerCase().trim();
     document.querySelectorAll(".product").forEach(prod => {
-      const name = prod.dataset.name.toLowerCase();
+      const name = (prod.dataset.name || "").toLowerCase();
+      const category = (prod.dataset.category || "").toLowerCase();
       const desc = prod.querySelector(".product-desc").textContent.toLowerCase();
-      if (name.includes(query) || desc.includes(query)) {
-        prod.style.display = "block";
-      } else {
-        prod.style.display = "none";
-      }
+      const match = name.includes(query) || desc.includes(query) || category.includes(query);
+      prod.style.display = match ? "block" : "none";
     });
   });
 
-  // 6. دالة ربط أزرار "إضافة للسلة"
+  // 5. Add to cart
   function initCartButtons() {
     const addToCartBtns = document.querySelectorAll(".add-to-cart");
     addToCartBtns.forEach(btn => {
@@ -107,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. تحديث السلة
+  // 6. Update cart UI
   function updateCart() {
     cartItemsList.innerHTML = "";
     let total = 0;
@@ -120,12 +101,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const li = document.createElement("li");
       li.innerHTML = `
         <div style="display:flex; align-items:center; gap:10px;">
-          <img src="${item.img}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+          <img src="${item.img}" alt="${item.name}" style="width:50px; height:50px; object-fit:cover; border-radius:10px;">
           <div style="flex:1;">
             <strong>${item.name}</strong><br>
             <small>$${item.price.toFixed(2)} × ${item.qty}</small>
           </div>
-          <button class="remove-item" data-id="${item.id}">✖</button>
+          <button class="remove-item" data-id="${item.id}" aria-label="Remove">✖</button>
         </div>
       `;
       cartItemsList.appendChild(li);
@@ -134,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cartTotal.textContent = `$${total.toFixed(2)}`;
     cartCount.textContent = count;
 
-    // حذف عنصر من السلة
+    // Remove item
     document.querySelectorAll(".remove-item").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.id;
@@ -144,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 8. فتح/غلق السلة
+  // 7. Open/close bottom sheet cart
   cartToggle.addEventListener("click", () => {
     floatingCart.classList.add("active");
     floatingCart.setAttribute("aria-hidden", "false");
@@ -155,6 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     floatingCart.setAttribute("aria-hidden", "true");
   });
 
-  // 9. أول تشغيل → جلب المنتجات
+  // 8. Initial load
   loadProducts();
 });

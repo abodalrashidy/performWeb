@@ -15,20 +15,11 @@
     <div class="container header-inner">
       <div class="logo-area">
         <img src="https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/logo.jpg" 
-             alt="Atoori Logo" class="main-logo">
-        <div class="brand-wrap">
-          <span class="brand-name">Atoori</span>
-          <span class="brand-ar">عطوري</span>
-        </div>
+             alt="Atoori Logo" class="main-logo round">
+        <span class="brand-name">Atoori</span>
       </div>
       <nav class="top-nav">
-        <input type="search" id="search" placeholder="Search for perfume..." aria-label="Search">
-        <div class="filters">
-          <button data-filter="all" class="filter-btn active">All</button>
-          <button data-filter="floral" class="filter-btn">Floral</button>
-          <button data-filter="woody" class="filter-btn">Woody</button>
-          <button data-filter="fresh" class="filter-btn">Fresh</button>
-        </div>
+        <input type="search" id="search" placeholder="Search for perfume, category..." aria-label="Search">
         <button id="cart-toggle" class="cart-btn" aria-label="Cart">
           <span class="cart-icon">🛍️</span>
           <span class="cart-count" id="cart-count">0</span>
@@ -43,8 +34,8 @@
       <div class="products-grid" id="products-list"></div>
     </section>
 
-    <!-- Floating Cart -->
-    <aside class="floating-cart" id="floating-cart" aria-hidden="true">
+    <!-- Bottom Sheet Cart -->
+    <aside class="floating-cart bottom-sheet" id="floating-cart" aria-hidden="true">
       <div class="cart-header">
         <h3>Shopping Cart</h3>
         <button id="close-cart" aria-label="Close">✖</button>
