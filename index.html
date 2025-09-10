@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Atoori Perfume Store</title>
+  <title>ARIGA ALLAFI Perfume Store</title>
+  <link rel="icon" type="image/png" href="https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/l2.jpg">
   <link rel="stylesheet" href="style.css">
-  <!-- supabase-js -->
   <script src="https://unpkg.com/@supabase/supabase-js"></script>
-  <!-- store script -->
   <script src="script.js" defer></script>
 </head>
 <body class="theme-dark">
@@ -15,8 +14,8 @@
     <div class="container header-inner">
       <div class="logo-area">
         <img src="https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/logo.jpg" 
-             alt="Atoori Logo" class="main-logo round">
-        <span class="brand-name">Atoori</span>
+             alt="ARIGA Logo" class="main-logo">
+        <span class="brand-name">ARIGA ALLAFI</span>
       </div>
       <nav class="top-nav">
         <input type="search" id="search" placeholder="Search for perfume, category..." aria-label="Search">
@@ -28,13 +27,19 @@
     </div>
   </header>
 
+  <section class="hero" style="background-image: url('https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/he.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <h1 class="hero-title">Modern Scents, Timeless Elegance</h1>
+      <p class="hero-subtitle">Discover floral, woody & fresh collections — crafted for every moment.</p>
+    </div>
+  </section>
+
   <main class="container main-content">
     <section class="products-area">
-      <!-- Products render here dynamically -->
       <div class="products-grid" id="products-list"></div>
     </section>
 
-    <!-- Bottom Sheet Cart -->
     <aside class="floating-cart bottom-sheet" id="floating-cart" aria-hidden="true">
       <div class="cart-header">
         <h3>Shopping Cart</h3>
@@ -49,9 +54,18 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> All rights reserved.</p>
-      <small>Perfume Store</small>
+    <div class="container footer-inner footer-flex">
+      <div class="footer-brand">
+        <img class="footer-logo" src="https://hizswutmgjjjjapzujex.supabase.co/storage/v1/object/public/images/l1.jpg" alt="ARIGA Logo alt">
+        <div>
+          <strong>ARIGA ALLAFI</strong><br>
+          <small>Signature Perfume Boutique</small>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>© <span id="year"></span> All rights reserved.</p>
+        <small>Perfume Store</small>
+      </div>
     </div>
   </footer>
 
